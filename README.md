@@ -9,17 +9,17 @@ Three kinds of things live here:
 | [**Skills**](#skills) | [Agent Skills](https://agentskills.io/): instructions that load into the agent's context on demand | Coding agents (Claude, Cursor, …) writing or reviewing a Svix integration |
 | [**MCP servers**](#mcp-servers) | Tools an agent can call against a live Svix account | Debugging real webhook deliveries from your editor |
 
-This repo is itself an [Agent Plugins](https://agent-plugins.org/) package, with dedicated manifests for other clients:
+The skills are packaged as a plugin in [`plugins/svix/`](plugins/svix/), an [Agent Plugins](https://agent-plugins.org/) package with dedicated manifests for other clients:
 
 | Client | Manifest | Install |
 | --- | --- | --- |
-| [Claude Code](https://code.claude.com/docs/en/plugins) | [`.claude-plugin/`](.claude-plugin/) | `/plugin marketplace add svix/ai` then `/plugin install svix@svix` |
-| [Codex](https://developers.openai.com/codex/plugins) | [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json) | `codex plugin marketplace add svix/ai` then `codex plugin add svix@svix`, or `/plugins` in the Codex CLI |
-| Any [Agent Plugins](https://agent-plugins.org/) client | [`plugin.json`](plugin.json) | point the client at a clone of the repo |
+| [Claude Code](https://code.claude.com/docs/en/plugins) | [`.claude-plugin/`](plugins/svix/.claude-plugin/) | `/plugin marketplace add svix/ai` then `/plugin install svix@svix` |
+| [Codex](https://developers.openai.com/codex/plugins) | [`.codex-plugin/plugin.json`](plugins/svix/.codex-plugin/plugin.json) | `codex plugin marketplace add svix/ai` then `codex plugin add svix@svix`, or `/plugins` in the Codex CLI |
+| Any [Agent Plugins](https://agent-plugins.org/) client | [`plugin.json`](plugins/svix/plugin.json) | point the client at `plugins/svix` in a clone of the repo |
 
 ## Skills
 
-Instructions an agent loads when it's about to touch Svix: planning an integration, wiring up the first webhook, reviewing an existing one, or writing a receiver. Two of them live in [`skills/`](skills/), and that README has the full rundown.
+Instructions an agent loads when it's about to touch Svix: planning an integration, wiring up the first webhook, reviewing an existing one, or writing a receiver. Two of them live in [`plugins/svix/skills/`](plugins/svix/skills/), and the [plugin README](plugins/svix/README.md) has the full rundown.
 
 Install them into any project:
 
