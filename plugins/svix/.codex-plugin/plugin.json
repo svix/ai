@@ -21,6 +21,7 @@
     "websiteURL": "https://www.svix.com/",
     "privacyPolicyURL": "https://www.svix.com/legal/privacy/",
     "termsOfServiceURL": "https://www.svix.com/terms/",
+    "supportURL": "https://www.svix.com/contact/",
     "brandColor": "#2C70FF",
     "defaultPrompt": [
       "Start sending webhooks when a user is created",

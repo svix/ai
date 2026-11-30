@@ -9,6 +9,10 @@
   },
   "homepage": "https://docs.svix.com/ai/agent-quickstart",
   "repository": "https://github.com/svix/ai",
+  "documentationUrl": "https://docs.svix.com/ai/agent-quickstart",
+  "supportUrl": "https://www.svix.com/contact/",
+  "privacyPolicyUrl": "https://www.svix.com/legal/privacy/",
+  "termsOfServiceUrl": "https://www.svix.com/terms/",
   "license": "MIT",
   "keywords": ["svix", "webhooks", "standard-webhooks"]
 }
