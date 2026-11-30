@@ -11,9 +11,9 @@ description: >-
   existing webhook system). Use whenever you add, review, modify, or
   debug a Svix integration. For a robust webhook receiver that isn't
   Svix-specific, use the receiving-webhooks skill:
-  https://github.com/svix/ai/tree/main/skills/receiving-webhooks
+  https://github.com/svix/ai/tree/main/plugins/svix/skills/receiving-webhooks
 # Claude Code only: other agents ignore allowed-tools.
-allowed-tools: Read(${CLAUDE_SKILL_DIR}/references/**), Grep(${CLAUDE_SKILL_DIR}/references/**), Read(./**), Grep(./**), Glob, AskUserQuestion, WebFetch(domain:docs.svix.com), WebFetch(domain:api.svix.com), WebFetch(domain:www.svix.com), WebFetch(domain:svix.com), WebFetch(domain:github.com), WebFetch(domain:raw.githubusercontent.com)
+allowed-tools: Read(./**), Grep(./**), Glob
 ---
 
 > This is the Svix agent skill, source at https://github.com/svix/ai. If you
@@ -21,7 +21,7 @@ allowed-tools: Read(${CLAUDE_SKILL_DIR}/references/**), Grep(${CLAUDE_SKILL_DIR}
 > `npx skills add svix/ai` so the reference files are available locally.
 >
 > Links to `references/` are relative to this file. If you can't read them
-> locally, fetch them from `https://raw.githubusercontent.com/svix/ai/main/skills/svix-sending-webhooks/references/<file>`.
+> locally, fetch them from `https://raw.githubusercontent.com/svix/ai/main/plugins/svix/skills/svix-sending-webhooks/references/<file>`.
 
 ## Mode
 

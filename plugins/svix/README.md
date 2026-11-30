@@ -1,6 +1,6 @@
 # Svix Agent Skills
 
-[Agent Skills](https://agentskills.io/) that teach Claude, Cursor, and other AI coding agents how to integrate [Svix](https://www.svix.com/) the way Svix's own engineers would. This folder is their canonical source.
+[Agent Skills](https://agentskills.io/) that teach Claude, Cursor, and other AI coding agents how to integrate [Svix](https://www.svix.com/) the way Svix's own engineers would. This folder is their canonical source, packaged as a plugin for Claude Code, Codex, and any [Agent Plugins](https://agent-plugins.org/) client.
 
 ## The skills
 
@@ -11,17 +11,26 @@
 
 Each skill is a `SKILL.md`, the instructions that enter the agent's context when the skill activates, plus a `references/` folder of per-topic files the agent pulls in on demand. `SKILL.md` is a router: it holds the decision, not the content. So `svix-sending-webhooks` doesn't spend context on Ingest guidance while the agent is working on Dispatch, and doesn't carry the planning workflow while it's writing code.
 
+## What the plugin runs
+
+Nothing on its own. The plugin is instructions only: no hooks, scripts, or MCP servers. Following the skills, the agent reads files in your project, may fetch pages from docs.svix.com, and installs the Svix SDK or CLI only when you're setting Svix up. The skills tell it to keep `SVIX_AUTH_TOKEN` in your environment or secret manager and never to commit it.
+
 ## Install
 
 ```bash
 npx skills add svix/ai
 ```
 
-Both skills are also packaged as a plugin. This folder is the `skills/` component of three manifests at the repo root — [`.claude-plugin/`](../.claude-plugin/) for [Claude Code](https://code.claude.com/docs/en/plugins), [`.codex-plugin/plugin.json`](../.codex-plugin/plugin.json) for [Codex](https://developers.openai.com/codex/plugins), and [`plugin.json`](../plugin.json) for any [Agent Plugins](https://agent-plugins.org/) v1.0.0 client — so each one installs the same skills natively:
+Or install the plugin:
 
 ```
 /plugin marketplace add svix/ai        # Claude Code
 /plugin install svix@svix
+```
+
+```bash
+codex plugin marketplace add svix/ai   # Codex
+codex plugin add svix@svix
 ```
 
 ## What else Svix gives an agent
@@ -31,4 +40,4 @@ Skills are the instruction layer. Alongside them:
 - LLM-readable docs at <https://docs.svix.com/>. Append `.md` to any docs URL.
 - Official server SDKs that handle signature verification, retries, idempotency, and sending.
 - The [Svix CLI](https://docs.svix.com/tutorials/cli) (`npx svix-cli`) for scripting and `svix listen` (local relay).
-- [MCP servers](../README.md#mcp-servers) for setting up and debugging live webhooks, and [agent plugins](../README.md#agent-plugins) that deliver webhooks into an agent runtime. See the [root README](../README.md).
+- [MCP servers](https://github.com/svix/ai#mcp-servers) for setting up and debugging live webhooks, and [agent plugins](https://github.com/svix/ai#personal-agent-plugins) that deliver webhooks into an agent runtime.

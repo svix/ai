@@ -1,7 +1,7 @@
 {
   "name": "svix",
   "displayName": "Svix",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Teaches AI agents to send and receive webhooks the way Svix's own engineers would.",
   "author": {
     "name": "Svix",
@@ -9,6 +9,10 @@
   },
   "homepage": "https://docs.svix.com/ai/agent-quickstart",
   "repository": "https://github.com/svix/ai",
+  "documentationUrl": "https://docs.svix.com/ai/agent-quickstart",
+  "supportUrl": "https://www.svix.com/contact/",
+  "privacyPolicyUrl": "https://www.svix.com/legal/privacy/",
+  "termsOfServiceUrl": "https://www.svix.com/terms/",
   "license": "MIT",
   "keywords": ["svix", "webhooks", "standard-webhooks"]
 }
