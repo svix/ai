@@ -11,11 +11,12 @@
   "license": "MIT",
   "keywords": ["svix", "webhooks", "standard-webhooks"],
   "skills": "./skills/",
+  "mcpServers": "./.codex-plugin/mcp.json",
   "interface": {
     "displayName": "Svix",
     "developerName": "Svix",
     "shortDescription": "Send and receive webhooks",
-    "longDescription": "Two skills written by Svix's engineers: sending webhooks to your users with Svix (Dispatch and Ingest), and building reliable webhook receivers with signature verification, replay protection, and async processing.",
+    "longDescription": "Two skills written by Svix's engineers: sending webhooks to your users with Svix (Dispatch and Ingest), and building reliable webhook receivers with signature verification, replay protection, and async processing. Also connects the Svix Dashboard MCP, so the agent can set up Ingest sources and debug live webhook deliveries in your Svix environment.",
     "category": "Developer Tools",
     "capabilities": ["Read", "Write"],
     "websiteURL": "https://www.svix.com/",
