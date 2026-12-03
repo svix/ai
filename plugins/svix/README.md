@@ -13,7 +13,7 @@ Each skill is a `SKILL.md`, the instructions that enter the agent's context when
 
 ## What the plugin runs
 
-Nothing on its own. The plugin is mostly instructions: no hooks or scripts. The Codex package also connects the [Dashboard MCP](https://docs.svix.com/ai/dashboard-mcp) (`https://mcp.us.svix.com/dashboard`); the first time Codex uses it, it opens the Svix Dashboard so you can pick an environment and approve access. If your account is in another region, add the server for that region yourself (`https://mcp.<region>.svix.com/dashboard`). Following the skills, the agent reads files in your project, may fetch pages from docs.svix.com, and installs the Svix SDK or CLI only when you're setting Svix up. The skills tell it to keep `SVIX_AUTH_TOKEN` in your environment or secret manager and never to commit it.
+Nothing on its own. The plugin is mostly instructions: no hooks or scripts. The Codex package also connects the [Dashboard MCP](https://docs.svix.com/ai/dashboard-mcp) (`https://mcp.eu.svix.com/dashboard`); the first time Codex uses it, it opens the Svix Dashboard so you can pick an environment and approve access. If your account is in another region, add the server for that region yourself (`https://mcp.<region>.svix.com/dashboard`). Following the skills, the agent reads files in your project, may fetch pages from docs.svix.com, and installs the Svix SDK or CLI only when you're setting Svix up. The skills tell it to keep `SVIX_AUTH_TOKEN` in your environment or secret manager and never to commit it.
 
 ## Install
 

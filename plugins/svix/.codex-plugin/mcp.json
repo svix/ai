@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "svix-dashboard": {
-      "url": "https://mcp.us.svix.com/dashboard"
+      "url": "https://mcp.eu.svix.com/dashboard"
     }
   }
 }
