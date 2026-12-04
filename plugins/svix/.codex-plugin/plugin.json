@@ -28,6 +28,7 @@
       "Start sending webhooks when a user is created",
       "Review our webhook receiver for signature verification and replay protection"
     ],
-    "logo": "./assets/logo.svg"
+    "logo": "./assets/logo.svg",
+    "composerIcon": "./assets/logo.svg"
   }
 }
