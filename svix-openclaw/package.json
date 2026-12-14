@@ -18,8 +18,8 @@
   },
   "devDependencies": {
     "@types/node": "^25.9.3",
-    "typescript": "^6.0.3",
-    "openclaw": "2026.10.10"
+    "openclaw": "2026.12.11",
+    "typescript": "^6.0.3"
   },
   "overrides": {
     "openclaw": {
