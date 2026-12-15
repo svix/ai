@@ -16,7 +16,7 @@ This holds for the whole planning pass, not just the first reply. The user asked
 2. **Branch.** Default to Dispatch (sending webhooks to the user's customers) unless the prompt or repo clearly indicates Ingest. See <triage.md>.
 3. **Ask only what's still unknown.** Use <dispatch-questions.md> or <ingest-questions.md>. Skip any question the repo already answers.
 4. **Write the plan.** Use <plan-template.md>. Quote the user's words; don't invent details.
-5. **Wrap with concrete next steps.** Detect whether Svix is already wired in the repo (see <triage.md> Step 1). If it isn't, the plan's Next Steps must include API key, SDK install, and creating the first Application — the sequence in <quickstart.md>, summarized in the plan rather than executed. If it is, skip those and go straight to the new customizations (Event Types, App Portal session URL, Ingest Sources, migration, etc.). Reference live docs (`docs.svix.com/<page>.md`) for SDK syntax in any language — don't guess.
+5. **Wrap with concrete next steps.** Detect whether Svix is already wired in the repo (see <triage.md> Step 1). If it isn't, the plan's Next Steps must include API key, SDK install, and creating the first Application — the sequence in <quickstart.md>, summarized in the plan rather than executed. If it is, skip those and go straight to the new customizations (Event Types, App Portal session URL, Ingest Sources, migration, etc.). Take install commands from <quickstart.md>. Link to the applicable docs page for SDK syntax.
 
 ## Rules
 
@@ -25,9 +25,9 @@ This holds for the whole planning pass, not just the first reply. The user asked
 - **Quote the user's words.** When they say "we call them organizations," use `organization_id` in the plan.
 - **Stay in scope for "first working integration."** Channels, idempotency keys, operational webhooks, secret-manager choice, environment separation — these are out of scope. List them under **out of scope / TODO** in the plan so the user knows they're deferred, not forgotten. <dispatch.md> and <ingest.md> cover them when the user is ready to build.
 
-## When to consult live docs
+## Optional API reference
 
-Append `.md` to any docs URL to get the markdown version. Read these before producing the final plan:
+Use these pages to check facts or to add links to the plan. Append `.md` to a docs URL to get the markdown version.
 
 - <https://docs.svix.com/quickstart> — per-language setup steps.
 - <https://docs.svix.com/overview> — Applications, Endpoints, Event Types, Messages.

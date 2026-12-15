@@ -4,7 +4,7 @@ First-time setup: get a project sending its first webhook. API key, SDK install,
 
 Read this when the repo has no Svix wiring yet. If Svix is already installed, skip to [dispatch.md](dispatch.md) or [ingest.md](ingest.md) — the setup steps below are already done.
 
-Live docs are the source of truth — see "Reference URLs" at the bottom and verify version-sensitive details (SDK signatures, package names) before writing code.
+This file contains the full setup procedure. To check a method signature, read the types in the installed SDK. The pages in "Reference URLs" are optional API reference.
 
 ## Order of operations
 
@@ -15,7 +15,7 @@ Live docs are the source of truth — see "Reference URLs" at the bottom and ver
 5. Subscribe customers to endpoints — App Portal (recommended) or the API.
 6. Verify a message went out.
 
-**Infer the SDK from the project, don't assume.** Read the repo and use that language's SDK. The examples below are JavaScript/TypeScript; the call shapes are identical across SDKs, but the argument conventions are not (Python uses snake_case `request={...}`; TS/JS use camelCase). **Confirm the exact syntax for the detected language against the live docs before writing code** — <https://docs.svix.com/quickstart.md#create-a-consumer-application> has a tab per language.
+**Infer the SDK from the project, don't assume.** Read the repo and use that language's SDK. The examples below are JavaScript/TypeScript; the call shapes are identical across SDKs, but the argument conventions are not (Python uses snake_case `request={...}`; TS/JS use camelCase). **Confirm the exact syntax for the detected language against the types in the installed SDK.** The [quickstart page](https://docs.svix.com/quickstart.md#create-a-consumer-application) also has an example for each language.
 
 ## Step 1: Get an API key
 
@@ -31,7 +31,21 @@ Tokens are region-specific (US, EU, India). The SDK reads the region from the to
 
 ## Step 2: Install the SDK
 
-Fetch the current install command for the detected language from <https://docs.svix.com/quickstart.md#install-the-svix-sdk-optional> — it lists the exact command per language (and the CLI), so use it as the source of truth rather than guessing the package name or version.
+Use the command for the detected language. If the project uses a different package manager (for example, pnpm, uv, or Bundler), use the equivalent command for the same package.
+
+| Language | Install |
+|----------|---------|
+| JavaScript / TypeScript | `npm install svix` |
+| Python | `pip install svix` |
+| Rust | `cargo add svix` |
+| Go | `go get github.com/svix/svix-webhooks/go` |
+| Ruby | `gem install svix` |
+| C# | `dotnet add package Svix` |
+| PHP | `composer require svix/svix` |
+| Java | Gradle or Maven dependency `com.svix:svix` |
+| Kotlin | Gradle or Maven dependency `com.svix.kotlin:svix-kotlin` |
+
+For Java and Kotlin, get the latest version number from Maven Central.
 
 ## Step 3: Create an application per customer
 
@@ -118,7 +132,7 @@ The first message working is not a production integration. Next, in rough order:
 - **Idempotency** on `message.create`, and the outbox pattern → [dispatch.md](dispatch.md)
 - **Operational webhooks** so you learn about broken customer endpoints before they complain → [dispatch.md](dispatch.md)
 - **Event Type catalog** with JSONSchemas → <https://docs.svix.com/event-types>
-- **Handler-side verification**, if you also consume webhooks → the [`receiving-webhooks` skill](https://github.com/svix/ai/tree/main/plugins/svix/skills/receiving-webhooks)
+- **Handler-side verification**, if you also consume webhooks → the `receiving-webhooks` skill
 
 ## Reference URLs
 

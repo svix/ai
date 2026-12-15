@@ -78,7 +78,7 @@ Decisions that aren't part of this plan but the user will need before going to p
 
 If the repo doesn't have Svix wired up yet, include these setup steps first:
 1. (User) Generate an API token at <https://dashboard.svix.com/api-access> and set `SVIX_AUTH_TOKEN`.
-2. Install the SDK for <language>. Exact install command per language: <https://docs.svix.com/quickstart.md#install-the-svix-sdk-optional>.
+2. Install the SDK for <language>. Write the install command from Step 2 of <quickstart.md>.
 3. Create the first Application, keyed by the UID field above.
 
 Then the customization steps from this plan (drop any that don't apply):

@@ -2,7 +2,7 @@
 
 Inbound webhooks: a Source exposes a public URL that verifies the provider's signature at the edge, fans out to one or more Endpoints, and re-signs each delivery with Svix headers. Your handler verifies the **Svix** signature on the fanout — regardless of provider.
 
-Live docs are the source of truth — see "Reference URLs" at the bottom.
+This file contains the instructions. To check a method signature or an API shape, read the types in the installed SDK. The pages in "Reference URLs" are optional API reference.
 
 ## Source Types
 
