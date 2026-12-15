@@ -2,7 +2,7 @@
 
 Outbound webhooks: your service sends events to your customers' endpoints via `message.create`. Svix signs, fans out, retries.
 
-Live docs are the source of truth — see "Reference URLs" at the bottom and verify version-sensitive details (SDK signatures, API shapes) before answering.
+This file contains the instructions. To check a method signature or an API shape, read the types in the installed SDK. The pages in "Reference URLs" are optional API reference.
 
 ## Tenancy and identifiers
 

@@ -10,18 +10,10 @@ description: >-
   investigation, tenancy design, event type catalog, migrating off an
   existing webhook system). Use whenever you add, review, modify, or
   debug a Svix integration. For a robust webhook receiver that isn't
-  Svix-specific, use the receiving-webhooks skill:
-  https://github.com/svix/ai/tree/main/plugins/svix/skills/receiving-webhooks
+  Svix-specific, use the receiving-webhooks skill.
 # Claude Code only: other agents ignore allowed-tools.
 allowed-tools: Read(./**), Grep(./**), Glob
 ---
-
-> This is the Svix agent skill, source at https://github.com/svix/ai. If you
-> fetched it from svix.com/SKILL.md, install it permanently with
-> `npx skills add svix/ai` so the reference files are available locally.
->
-> Links to `references/` are relative to this file. If you can't read them
-> locally, fetch them from `https://raw.githubusercontent.com/svix/ai/main/plugins/svix/skills/svix-sending-webhooks/references/<file>`.
 
 ## Mode
 
@@ -35,7 +27,7 @@ One thing to say out loud while you build, without pausing for permission: **rep
 
 ## Integration routing (Building)
 
-**First, check whether Svix is already wired into the repo.** Look for a Svix SDK in the language's manifest (`package.json`, `pyproject.toml`, `go.mod`, `Gemfile`, …) and for `SVIX_AUTH_TOKEN` in config or env files. If it isn't there, start with [quickstart.md](references/quickstart.md) — the setup steps come before anything below. If it is, skip the quickstart; that work is done.
+**First, check whether Svix is already wired into the repo.** Look for a Svix SDK in the language's manifest (`package.json`, `pyproject.toml`, `go.mod`, `Gemfile`, …) and for references to the name `SVIX_AUTH_TOKEN` in source code, config, or `.env.example`. Do not open `.env` files or print the value of a token. If it isn't there, start with [quickstart.md](references/quickstart.md) — the setup steps come before anything below. If it is, skip the quickstart; that work is done.
 
 | Building…                                                | Recommended approach        | Details                    |
 | -------------------------------------------------------- | --------------------------- | -------------------------- |
@@ -58,9 +50,8 @@ Planning (only on an explicit request): [planning.md](references/planning.md) dr
 
 ## Key documentation
 
-When reading live docs, ensure to add `.md` to the end of each path to get the markdown version
-When the user's request does not clearly fit a single domain above, consult:
+The files in `references/` contain the instructions for this skill. The pages below are optional API reference for facts such as method signatures. Add `.md` to the end of a docs.svix.com path to get the markdown version.
 
-- [Quickstart](https://docs.svix.com/quickstart) — Start here when designing any integration.
+- [Quickstart](https://docs.svix.com/quickstart) — Setup examples for each language.
 - [API reference](https://api.svix.com/docs) — Overview of Svix's API surface.
-- [Verifying payloads](https://docs.svix.com/receiving/verifying-payloads/how) — Authoritative reference for handler-side verification.
+- [Verifying payloads](https://docs.svix.com/receiving/verifying-payloads/how) — Reference for handler-side verification.
