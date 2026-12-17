@@ -8,7 +8,11 @@
             "type": "oauth",
             "client": {
               "mode": "dcr"
-            }
+            },
+            "authorizationUrl": "https://dashboard.svix.com/oauth/authorize",
+            "tokenUrl": "https://api.eu.svix.com/api/v1/mcp-oauth/token",
+            "registrationUrl": "https://api.eu.svix.com/api/v1/mcp-oauth/register",
+            "baseScopes": ["mcp:dashboard"]
           }
         }
       }
