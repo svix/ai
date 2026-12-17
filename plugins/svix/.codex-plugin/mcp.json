@@ -1,7 +1,21 @@
 {
   "mcpServers": {
     "svix-dashboard": {
-      "url": "https://mcp.eu.svix.com/dashboard"
+      "url": "https://mcp.eu.svix.com/dashboard",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "dcr"
+            },
+            "authorizationUrl": "https://dashboard.svix.com/oauth/authorize",
+            "tokenUrl": "https://api.eu.svix.com/api/v1/mcp-oauth/token",
+            "registrationUrl": "https://api.eu.svix.com/api/v1/mcp-oauth/register",
+            "baseScopes": ["mcp:dashboard"]
+          }
+        }
+      }
     }
   }
 }

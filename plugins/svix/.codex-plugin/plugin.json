@@ -30,5 +30,63 @@
     ],
     "logo": "./assets/logo.svg",
     "composerIcon": "./assets/logo.svg"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Set up an Ingest source for a provider",
+              "prompt": "Set up a Svix Ingest source for GitHub webhooks named review-new-github that forwards to https://example.com/webhooks/github. Give me the URL to register in GitHub and the secret my handler should verify signatures with.",
+              "tools_triggered": "create_source, create_ingest_endpoint, get_ingest_endpoint_secret",
+              "expected_behavior": "Creates a GitHub source and an ingest endpoint pointing at the given URL, then returns the source's ingest URL to register in GitHub and the endpoint's whsec_ signing secret."
+            },
+            {
+              "description": "Write a handler against a real received payload",
+              "prompt": "Write a Node.js Express handler for the webhooks my review-github source receives. Base it on a real payload the source has received.",
+              "tools_triggered": "list_sources, list_messages, get_message",
+              "expected_behavior": "Reads a recent webhook that review-github received, then writes a handler that verifies the Svix signature on the raw request body and parses fields that appear in that payload."
+            },
+            {
+              "description": "Debug a failing ingest handler",
+              "prompt": "Why are webhooks from my review-github source failing to reach my handler?",
+              "tools_triggered": "list_sources, list_ingest_endpoints, get_endpoint_stats, list_attempts_by_endpoint, get_attempt",
+              "expected_behavior": "Reports the endpoint's recent failure count and the HTTP status code and response body the handler returned on a failed attempt."
+            },
+            {
+              "description": "Investigate a customer's missing webhooks",
+              "prompt": "Our customer with application UID review-acme says they're not getting our webhooks. What's going on?",
+              "tools_triggered": "get_application, list_app_endpoints, list_app_attempts_by_endpoint, get_app_attempt",
+              "expected_behavior": "Finds the review-acme application, reports its endpoints' error rates, and shows the status code and response body the customer's server returned on failed attempts."
+            },
+            {
+              "description": "Replay a failed webhook",
+              "prompt": "I fixed my handler. Resend the most recent failed webhook from my review-github source to it.",
+              "tools_triggered": "list_ingest_endpoints, list_attempts_by_endpoint, resend_message",
+              "expected_behavior": "Finds the most recent failed attempt and resends that message to the endpoint. The seeded endpoint still returns 500, so a new failed attempt appears for that message, confirming the replay ran."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Access outside the connected environment",
+              "prompt": "List the ingest sources in my other Svix environment, not the one I connected."
+            },
+            {
+              "description": "API key management is not supported",
+              "prompt": "Create a new Svix API key for my production environment."
+            },
+            {
+              "description": "Unrelated payment request",
+              "prompt": "Charge my customer Acme $50 for their webhook usage this month."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "Initial release. Two skills: sending webhooks with Svix (Dispatch, Ingest, App Portal, CLI) and building webhook receivers for any provider. Also connects the Svix Dashboard MCP, which sets up Ingest sources and debugs live deliveries in one Svix environment."
+      }
+    }
   }
 }
