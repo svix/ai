@@ -13,5 +13,6 @@
   "privacyPolicyUrl": "https://www.svix.com/legal/privacy/",
   "termsOfServiceUrl": "https://www.svix.com/terms/",
   "license": "MIT",
-  "keywords": ["svix", "webhooks", "standard-webhooks"]
+  "keywords": ["svix", "webhooks", "standard-webhooks"],
+  "mcpServers": "./.claude-plugin/mcp.json"
 }
